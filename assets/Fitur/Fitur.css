@@ -1,0 +1,736 @@
+/* ============================================================
+   🎴 NEXTALLY — DEMON SLAYER THEME SYSTEM (CLEAN & ORGANIZED)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   GOOGLE FONTS
+------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* ============================================================
+   ROOT (GLOBAL DARK THEME DEFAULT)
+============================================================ */
+:root {
+  --bg-1: #0b0b0b;
+  --bg-2: #1b0f0f;
+  --accent: #9b3737;
+  --accent-strong: #d66565;
+  --danger: #b30000;
+  --text: #fbe2ce;
+  --text-primary: #ffffff;
+  --glass: rgba(0,0,0,0.55);
+  --pattern: none;
+  --muted: #c7c7c7;
+  --card-bg: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+  --glow: 0 6px 28px rgba(255,45,45,0.12);
+}
+
+/* ============================================================
+   DEMON SLAYER – CHARACTER THEME (VARIABLE OVERRIDES)
+============================================================ */
+.theme-demon-slayer {
+  background: var(--bg-1);
+  color: var(--text);
+}
+
+/* Tanjiro */
+.theme-demon-slayer.tanjiro {
+  --accent: #00897b;
+  --accent-strong: #37e6c5;
+  --danger: #580000;
+  --pattern: url('../img/ds/tanjiro_pattern.png');
+  --bg-1: #0c1513;
+  --bg-2: #082e24;
+}
+
+/* Zenitsu */
+.theme-demon-slayer.zenitsu {
+  --accent: #ffeb3b;
+  --accent-strong: #fff475;
+  --danger: #d8a200;
+  --pattern: url('../img/ds/zenitsu_pattern.png');
+  --bg-1: #1f1a00;
+  --bg-2: #3b2f00;
+}
+
+/* Inosuke */
+.theme-demon-slayer.inosuke {
+  --accent: #4fc3f7;
+  --accent-strong: #81e5ff;
+  --danger: #003f5c;
+  --pattern: url('../img/ds/inosuke_pattern.png');
+  --bg-1: #0b141c;
+  --bg-2: #0d2b3b;
+}
+
+/* Nezuko */
+.theme-demon-slayer.nezuko {
+  --accent: #e91e63;
+  --accent-strong: #ff7aa8;
+  --danger: #4a0016;
+  --pattern: url('../img/ds/nezuko_pattern.png');
+  --bg-1: #2b0a15;
+  --bg-2: #380015;
+}
+
+/* Giyu */
+.theme-demon-slayer.giyu {
+  --accent: #2962ff;
+  --accent-strong: #6a92ff;
+  --danger: #001a4d;
+  --pattern: url('../img/ds/giyu_pattern.png');
+  --bg-1: #061225;
+  --bg-2: #001a33;
+}
+
+/* Rengoku */
+.theme-demon-slayer.rengoku {
+  --bg-1: #2c0000;
+  --bg-2: #8b0000;
+  --accent: #ffb300;
+  --accent-strong: #ffd165;
+  --danger: #ff2a2a;
+  --text: #ffe5c2;
+  --text-primary: #ffffff;
+}
+
+/* Shinobu */
+.theme-demon-slayer.shinobu {
+  --bg-1: #2a004a;
+  --bg-2: #520078;
+  --accent: #c77dff;
+  --accent-strong: #e0b3ff;
+  --danger: #ff4dff;
+  --text: #f2d9ff;
+  --text-primary: #ffffff;
+}
+
+/* ============================================================
+   BODY — GLOBAL LAYOUT
+============================================================ */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.06), transparent 10%),
+              linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  background-attachment: fixed;
+  color: var(--text);
+  transition: 0.3s;
+}
+
+/* Optional Pattern Layer */
+.theme-demon-slayer.pattern {
+  background-image: var(--pattern);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* ============================================================
+   LOGO FIX
+============================================================ */
+.nav-left .logo img,
+.footer-brand .logo img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-text,
+.footer-logo-text {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+}
+
+@media (max-width: 768px) {
+  .nav-left .logo img,
+  .footer-brand .logo img { height: 34px; }
+  .logo-text,
+  .footer-logo-text { font-size: 18px; }
+}
+
+/* ============================= */
+/* 🎮 FIX SIZE – FILTER GAME LOGO */
+/* ============================= */
+.game-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  object-position: center;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* ============================= */
+/* 🎮 FIX SIZE – PLAYER BADGE LOGO */
+/* ============================= */
+/* --- Logo ukuran kecil --- */
+.game-logo-small {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  object-position: center;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   🎮 GAME FILTER GRID + BUTTON (FINAL VERSION)
+   ============================================================ */
+/* --- GRID: Desktop (5), Tablet (4), Mobile (2) --- */
+.quick-filter {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+@media (max-width: 992px) {
+  .quick-filter {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .quick-filter {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .filter-btn {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+}
+
+/* --- FILTER BUTTON + Glow Animation --- */
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e1e1e;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  color: white;
+  cursor: pointer;
+  transition: 0.25s ease-in-out;
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+  text-align: left;
+}
+
+.filter-btn:hover {
+  background: #2a2a2a;
+  box-shadow: 0 0 12px rgba(0, 255, 180, 0.6);
+  transform: translateY(-2px);
+}
+
+.filter-btn .game-logo-small {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+/* ============================================================
+   HEADER FITUR
+============================================================ */
+.wano-header {
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0,0,0,0.7);
+  border-bottom: 3px solid var(--danger);
+  background-image: var(--pattern);
+  background-size: 70px;
+  background-repeat: no-repeat;
+  background-position: 20px center;
+}
+
+.wano-title {
+  font-family: 'Bebas Neue';
+  font-size: 40px;
+  letter-spacing: 2px;
+  color: var(--accent-strong);
+  text-shadow: 3px 3px 0 var(--danger);
+}
+
+/* ============================================================
+   TOPBAR
+============================================================ */
+.wano-topbar {
+  padding: 14px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(0,0,0,0.3), rgba(0,0,0,0.15));
+  border-bottom: 3px solid var(--danger);
+  backdrop-filter: blur(4px);
+}
+
+.wano-logo {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+}
+
+.wano-clock {
+  padding: 8px 12px;
+  font-weight: bold;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 2px solid var(--accent);
+}
+
+.toggle-wano {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent-strong);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+
+/* ============================================================
+   MAIN CONTAINER
+============================================================ */
+.container,
+.fitur-container {
+  padding: 20px 28px;
+  max-width: 1100px;
+  margin: 20px auto;
+}
+
+/* ============================================================
+   SEARCH BAR
+============================================================ */
+.wano-search,
+.fitur-search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  color: var(--accent-strong);
+  background: rgba(0,0,0,0.4);
+  border: 2px solid var(--accent);
+}
+
+/* ============================================================
+   CARD COMPONENT
+============================================================ */
+.wano-card {
+  padding: 18px;
+  margin: 18px 0;
+  border-radius: 12px;
+  background: var(--glass);
+  border: 2px solid var(--danger);
+  transition: 0.3s;
+}
+
+.wano-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 12px var(--danger);
+}
+
+/* ============================================================
+   PLAYER GRID
+============================================================ */
+.player-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  margin-top: 12px;
+}
+
+@media (max-width: 1200px) {
+  .player-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .player-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   PLAYER CARD
+============================================================ */
+.player-item,
+.player-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,0.03);
+  position: relative;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.player-card.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 40px rgba(255,45,45,0.12);
+  border-color: var(--accent);
+}
+
+/* glow outline on hover (neon) */
+.player-card.card-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s;
+  box-shadow: 0 0 28px 6px rgba(255,45,45,0.06), inset 0 0 18px rgba(255,45,45,0.02);
+}
+
+.player-card.card-hover:hover::after {
+  opacity: 1;
+}
+
+/* ============================================================
+   PLAYER AVATAR
+============================================================ */
+.player-avatar-wrapper {
+  width: 84px;
+  flex: 0 0 84px;
+  position: relative;
+}
+
+.player-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+}
+
+/* ============================================================
+   PLAYER STATUS BADGE
+============================================================ */
+.player-status {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  color: #000;
+  background: #bdbdbd;
+}
+
+.player-status.online {
+  background: linear-gradient(90deg, #2ef08f, #00d27a);
+  color: #001;
+  box-shadow: 0 6px 18px rgba(46,240,143,0.12);
+}
+
+.player-status.offline {
+  background: #777;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* ============================================================
+   PLAYER INFO
+============================================================ */
+.player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.player-badges {
+  margin: 8px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.badge-game {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.02);
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.02);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.badge-rank {
+  background: rgba(255,255,255,0.02);
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.02);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* ============================================================
+   PLAYER STAT BAR
+============================================================ */
+.player-stat-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.stat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  width: 50%;
+  transition: width .5s ease;
+}
+
+/* ============================================================
+   ACTIONS
+============================================================ */
+.btn-view {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-view:hover {
+  background: var(--accent);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(255,45,45,0.12);
+}
+
+/* ============================================================
+   CHAT BOX
+============================================================ */
+.chat-box {
+  height: 450px;
+  padding: 18px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.6);
+  border: 2px solid var(--danger);
+}
+
+.chat-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  margin: 10px 0;
+  border-radius: 12px;
+  background: var(--danger);
+  color: var(--accent-strong);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.chat-me {
+  margin-left: auto;
+  background: var(--accent);
+  color: #000;
+}
+
+/* ============================================================
+   PROFILE COMPONENT
+============================================================ */
+.profile-container {
+  display: flex;
+  gap: 20px;
+  padding: 30px;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--glass);
+  border: 2px solid var(--danger);
+}
+
+.profile-avatar {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 30px;
+  background: rgba(20,20,20,0.9);
+  border-bottom: 1px solid #333;
+  backdrop-filter: blur(6px);
+}
+
+.nav-center a.active {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.clock {
+  margin-right: 12px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   CHARACTER THEME BUTTONS
+============================================================ */
+.character-select {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.character-btn {
+  padding: 8px 18px;
+  margin: 3px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ============================================================
+   HERO BANNER (FROM NEON GLOW ESPORTS)
+============================================================ */
+.hero-banner {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+  margin-bottom: 18px;
+  box-shadow: var(--glow);
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue';
+  font-size: 34px;
+  margin: 0 0 6px 0;
+  color: var  (--text-primary);
+  text-shadow: 2px 2px 0 var(--accent);
+}
+
+.hero-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(255,45,45,0.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+
+
+/* ============================================================
+   FOOTER FITUR
+============================================================ */
+.fitur-footer {
+  padding: 35px 20px;
+  margin-top: 40px;
+
+  text-align: center;
+
+  background: rgba(20,20,20,0.9);
+  border-top: 1px solid #333;
+
+  color: var(--accent);
+  transition: 0.3s;
+}
+
+.footer-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.footer-logo {
+  display: flex;
+  gap: 8px;
+
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+}
+
+.footer-logo img {
+  width: 45px;
+}
+
+.footer-logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  color: var(--accent);
+}
+
+.footer-desc {
+  margin-top: 10px;
+  color: #ccc;
+}
+
+.footer-menu {
+  margin: 18px 0;
+}
+
+.footer-menu a {
+  margin: 0 10px;
+  text-decoration: none;
+
+  color: var(--accent);
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.footer-menu a:hover { opacity: 0.7; }
+
+.footer-legal {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+.footer-legal a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
